@@ -1833,9 +1833,30 @@ function openAchievementModal(card) {
         : '';
 
     const rawAchDesc = (d.description || '').trim().replace(/<script[\s\S]*?<\/script>/gi, '');
+    function mdToHtml(md) {
+        const inline = esc(md)
+            .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+            .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+            .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>')
+            .replace(/`([^`\n]+)`/g, '<code>$1</code>');
+        return inline.split(/\n{2,}/).map(block => {
+            const lines = block.split('\n');
+            if (lines.every(l => /^\s*[-*+]\s+/.test(l))) {
+                return '<ul>' + lines.map(l => '<li>' + l.replace(/^\s*[-*+]\s+/, '') + '</li>').join('') + '</ul>';
+            }
+            const h = block.match(/^(#{1,3})\s+([\s\S]*)$/);
+            if (h) {
+                const lvl = Math.min(h[1].length + 1, 3);
+                return `<h${lvl}>${h[2].replace(/\n/g, '<br>')}</h${lvl}>`;
+            }
+            return '<p>' + block.replace(/\n/g, '<br>') + '</p>';
+        }).join('');
+    }
     const achDescHtml = /<[a-z][\s\S]*?>/i.test(rawAchDesc)
         ? rawAchDesc
-        : esc(rawAchDesc).replace(/\n/g, '<br>');
+        : (/\*\*|\*[^*\n]+\*|`[^`\n]+`|^\s*[-*+]\s|^\s*#{1,3}\s/m.test(rawAchDesc)
+            ? mdToHtml(rawAchDesc)
+            : esc(rawAchDesc).replace(/\n/g, '<br>'));
 
     const html = `
         <div class="p-6 md:p-8">
