@@ -52,10 +52,10 @@ class Achievement extends Model
     public function getCategoryLabelAttribute()
     {
         return match ($this->category) {
-            'speaker' => 'Speaker & Pemateri',
-            'competition' => 'Kompetisi & Lomba',
-            'certification' => 'Sertifikasi',
-            'award' => 'Penghargaan',
+            'speaker' => 'Speaker & Presenter',
+            'competition' => 'Competition',
+            'certification' => 'Certification',
+            'award' => 'Award',
             default => ucfirst($this->category ?? 'Achievement'),
         };
     }

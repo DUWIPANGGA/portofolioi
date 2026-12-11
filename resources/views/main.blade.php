@@ -575,7 +575,7 @@
                             </div>
                             <div>
                                 <h3 class="font-display text-2xl font-bold">Technical Skills</h3>
-                                <p class="text-xs text-gray-500">Filter berdasarkan kategori atau jelajahi penguasaan teknologi</p>
+                                <p class="text-xs text-gray-500">Filter by category or explore technology mastery</p>
                             </div>
                         </div>
 
@@ -583,7 +583,7 @@
                         <div class="flex gap-2 overflow-x-auto sm:flex-wrap sm:overflow-visible no-scrollbar -mx-1 px-1 py-1" id="skillFilters">
                             <button onclick="filterSkillCards('all', this)" 
                                     class="skill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold border-2 border-ink shrink-0 bg-ink text-white shadow-nb-sm transition">
-                                Semua ({{ $user->skills->count() }})
+                                All ({{ $user->skills->count() }})
                             </button>
                             @foreach($skillsByCategory as $category => $items)
                                 @php $catMeta = $categoryLabels[$category] ?? ['label' => ucfirst($category), 'icon' => 'fa-code']; @endphp
@@ -598,7 +598,7 @@
                     </div>
 
                     @if($user->skills->isEmpty())
-                        <p class="text-gray-500 text-center py-8">Belum ada skill yang ditambahkan.</p>
+                        <p class="text-gray-500 text-center py-8">No skills added yet.</p>
                     @else
                         <!-- Skills Cards Grid -->
                         <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4" id="skillGrid">
@@ -687,7 +687,7 @@
             <div class="text-center mb-14 section">
                 <h3 class="font-display text-3xl md:text-5xl font-bold">Services & <span class="nb-marker">Capabilities</span></h3>
                 <p class="text-gray-700 text-sm md:text-base max-w-xl mx-auto mt-3">
-                    Arahkan kursor (hover) atau sentuh kartu untuk melihat detail kemampuan & spesifikasi layanan
+                    Hover or tap a card to see capability details & service specifications
                 </p>
             </div>
 
@@ -753,7 +753,7 @@
                     </div>
                 @empty
                     <div class="col-span-2 lg:col-span-4 text-center py-12">
-                        <p class="text-gray-500">Belum ada layanan yang ditambahkan.</p>
+                        <p class="text-gray-500">No services added yet.</p>
                     </div>
                 @endforelse
             </div>
@@ -794,7 +794,7 @@
                 My <span class="nb-marker">Achievements & Speaking</span>
             </h2>
             <p class="text-center text-gray-700 max-w-2xl mx-auto mb-10 section">
-                Sertifikat sebagai pemateri/speaker, prestasi lomba & hackathon, serta pengakuan kompetensi profesional.
+                Certificates as a speaker, competition & hackathon achievements, and professional competency recognition.
             </p>
 
             @php
@@ -809,24 +809,24 @@
             <div class="flex gap-2 mb-10 sm:mb-12 overflow-x-auto sm:flex-wrap sm:justify-center no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 section" id="achievementFilters">
                 <button onclick="filterAchievements('all', this)" 
                         class="achievement-tab-btn px-4 py-2 rounded-xl text-xs font-bold border-2 border-ink shrink-0 bg-ink text-white shadow-nb-sm transition flex items-center gap-2">
-                    <i class="fas fa-th-large"></i> Semua ({{ $totalCount }})
+                    <i class="fas fa-th-large"></i> All ({{ $totalCount }})
                 </button>
                 <button onclick="filterAchievements('speaker', this)" 
                         class="achievement-tab-btn px-4 py-2 rounded-xl text-xs font-bold border-2 border-ink shrink-0 bg-white text-ink hover:bg-purple-50 transition flex items-center gap-2">
-                    <i class="fas fa-microphone-alt text-purple-600"></i> Speaker & Pemateri ({{ $speakerCount }})
+                    <i class="fas fa-microphone-alt text-purple-600"></i> Speakers ({{ $speakerCount }})
                 </button>
                 <button onclick="filterAchievements('competition', this)" 
                         class="achievement-tab-btn px-4 py-2 rounded-xl text-xs font-bold border-2 border-ink shrink-0 bg-white text-ink hover:bg-amber-50 transition flex items-center gap-2">
-                    <i class="fas fa-trophy text-amber-500"></i> Kompetisi & Lomba ({{ $compCount }})
+                    <i class="fas fa-trophy text-amber-500"></i> Competitions ({{ $compCount }})
                 </button>
                 <button onclick="filterAchievements('certification', this)" 
                         class="achievement-tab-btn px-4 py-2 rounded-xl text-xs font-bold border-2 border-ink shrink-0 bg-white text-ink hover:bg-blue-50 transition flex items-center gap-2">
-                    <i class="fas fa-certificate text-blue-500"></i> Sertifikasi ({{ $certCount }})
+                    <i class="fas fa-certificate text-blue-500"></i> Certifications ({{ $certCount }})
                 </button>
                 @if($awardCount > 0)
                 <button onclick="filterAchievements('award', this)" 
                         class="achievement-tab-btn px-4 py-2 rounded-xl text-xs font-bold border-2 border-ink shrink-0 bg-white text-ink hover:bg-emerald-50 transition flex items-center gap-2">
-                    <i class="fas fa-medal text-emerald-500"></i> Penghargaan ({{ $awardCount }})
+                    <i class="fas fa-medal text-emerald-500"></i> Awards ({{ $awardCount }})
                 </button>
                 @endif
             </div>
@@ -955,7 +955,7 @@
                         $certData = [
                             'title'          => $certificate->title,
                             'category'       => 'certification',
-                            'category_label' => 'Sertifikasi Profesional',
+                            'category_label' => 'Professional Certification',
                             'organizer'      => $certificate->issuer,
                             'result'         => 'Certified',
                             'event_date'     => $certificate->issue_date ? \Carbon\Carbon::parse($certificate->issue_date)->format('d F Y') : null,
@@ -1011,7 +1011,7 @@
                                 </div>
                                 <div class="pt-3 border-t border-gray-100 flex items-center gap-2 text-xs text-gray-500 font-semibold">
                                     <i class="fas fa-mouse-pointer text-g-yellow"></i>
-                                    <span>Klik untuk melihat sertifikat</span>
+                                    <span>Click to view certificate</span>
                                 </div>
                             </div>
                         </div>
@@ -1023,8 +1023,8 @@
                 <div class="text-center py-12">
                     <div class="neumorph-3d p-8 inline-block bg-white">
                         <i class="fas fa-trophy text-6xl text-gray-400 mb-4"></i>
-                        <h3 class="font-display text-xl font-semibold mb-2">Belum ada achievement atau sertifikat</h3>
-                        <p class="text-sm text-gray-500">Data dapat ditambahkan melalui panel admin.</p>
+                        <h3 class="font-display text-xl font-semibold mb-2">No achievements or certificates yet</h3>
+                        <p class="text-sm text-gray-500">Data can be added through the admin panel.</p>
                     </div>
                 </div>
             @endif
@@ -1791,7 +1791,7 @@ function openAchievementModal(card) {
         ? 'fa-microphone-alt'
         : (d.category === 'competition' ? 'fa-trophy' : 'fa-certificate');
 
-    const catLabel = d.category_label || (d.category === 'speaker' ? 'Speaker & Pemateri' : (d.category === 'competition' ? 'Kompetisi' : 'Sertifikasi'));
+    const catLabel = d.category_label || (d.category === 'speaker' ? 'Speaker & Presenter' : (d.category === 'competition' ? 'Competition' : 'Certification'));
 
     let certImageHtml = '';
     if (d.certificate || d.image) {
@@ -1799,8 +1799,8 @@ function openAchievementModal(card) {
         certImageHtml = `
             <div class="mb-6 rounded-2xl overflow-hidden border-2 border-ink bg-gray-50 p-2 shadow-nb-sm">
                 <p class="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-2 px-1 flex items-center justify-between">
-                    <span><i class="fas fa-file-contract mr-1 text-g-blue"></i> Sertifikat / Piagam</span>
-                    <a href="${esc(certSrc)}" target="_blank" class="text-primary hover:underline font-bold">Buka Resolusi Penuh ↗</a>
+                    <span><i class="fas fa-file-contract mr-1 text-g-blue"></i> Certificate</span>
+                    <a href="${esc(certSrc)}" target="_blank" class="text-primary hover:underline font-bold">Open Full Resolution ↗</a>
                 </p>
                 <img src="${esc(certSrc)}" alt="${esc(d.title)}" class="w-full h-auto rounded-xl block">
             </div>`;
@@ -1810,7 +1810,7 @@ function openAchievementModal(card) {
     if (d.photos && d.photos.length > 0) {
         const photoThumbnails = d.photos.map((p, i) => `
             <a href="${esc(p)}" target="_blank" class="group relative rounded-xl overflow-hidden border-2 border-ink block shadow-nb-sm hover:-translate-y-1 transition">
-                <img src="${esc(p)}" alt="Dokumentasi ${i + 1}" class="w-full h-24 object-cover">
+                <img src="${esc(p)}" alt="Documentation ${i + 1}" class="w-full h-24 object-cover">
                 <div class="absolute inset-0 bg-ink/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-bold">
                     <i class="fas fa-search-plus"></i>
                 </div>
@@ -1820,7 +1820,7 @@ function openAchievementModal(card) {
         photosHtml = `
             <div class="mb-6">
                 <p class="text-xs font-bold uppercase tracking-wider text-gray-600 mb-2 flex items-center gap-1.5">
-                    <i class="fas fa-camera text-purple-600"></i> Foto Dokumentasi Kegiatan (${d.photos.length} Foto)
+                    <i class="fas fa-camera text-purple-600"></i> Event Documentation Photos (${d.photos.length} Photos)
                 </p>
                 <div class="grid grid-cols-3 sm:grid-cols-4 gap-3">
                     ${photoThumbnails}
@@ -1829,7 +1829,7 @@ function openAchievementModal(card) {
     }
 
     const verifyBtn = d.credential_url
-        ? `<a href="${esc(d.credential_url)}" target="_blank" class="nb-btn nb-btn-blue text-sm py-2 px-5 inline-flex items-center gap-2"><i class="fas fa-external-link-alt"></i> Verifikasi Kredensial</a>`
+        ? `<a href="${esc(d.credential_url)}" target="_blank" class="nb-btn nb-btn-blue text-sm py-2 px-5 inline-flex items-center gap-2"><i class="fas fa-external-link-alt"></i> Verify Credential</a>`
         : '';
 
     const rawAchDesc = (d.description || '').trim().replace(/<script[\s\S]*?<\/script>/gi, '');
@@ -1853,7 +1853,7 @@ function openAchievementModal(card) {
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
                 ${d.result ? `
                     <div class="nb-press p-3.5">
-                        <p class="text-[10px] text-gray-500 uppercase tracking-widest font-bold mb-1">${d.category === 'speaker' ? 'Peran Pemateri' : 'Hasil / Peringkat'}</p>
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest font-bold mb-1">${d.category === 'speaker' ? 'Speaker Role' : 'Result / Rank'}</p>
                         <p class="font-bold text-sm text-yellow-600 flex items-center gap-1.5">
                             <i class="fas ${d.category === 'speaker' ? 'fa-user-tie text-purple-600' : 'fa-trophy text-amber-500'}"></i>
                             ${esc(d.result)}
@@ -1868,7 +1868,7 @@ function openAchievementModal(card) {
 
             ${rawAchDesc ? `
                 <div class="mb-6 p-4 rounded-xl border border-gray-200 bg-gray-50/50">
-                    <p class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Deskripsi / Ringkasan</p>
+                    <p class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Description / Summary</p>
                     <div class="article-body space-y-3" style="font-size:.875rem; line-height:1.7;">${achDescHtml}</div>
                 </div>` : ''}
 
