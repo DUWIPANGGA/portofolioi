@@ -98,7 +98,11 @@
             <div class="neumorph-inset dark:neumorph-inset-dark p-6 rounded-xl mb-6">
                 <h3 class="font-bold mb-4 text-primary">Project Description</h3>
                 <div class="prose dark:prose-invert max-w-none">
-                    {!! nl2br(e($project->description)) !!}
+                    @if(str_contains($project->description, '<'))
+                        {!! $project->description !!}
+                    @else
+                        {!! nl2br(e($project->description)) !!}
+                    @endif
                 </div>
             </div>
             

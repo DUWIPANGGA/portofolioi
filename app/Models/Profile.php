@@ -16,6 +16,7 @@ class Profile extends Model
         'hero_bio',
         'bio',
         'avatar',
+        'about_image',
         'phone',
         'location',
         'cv_path',

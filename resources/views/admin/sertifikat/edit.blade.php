@@ -111,7 +111,7 @@
                 <!-- Description -->
                 <div class="md:col-span-2">
                     <label for="description" class="block mb-2">Description</label>
-                    <textarea id="description" name="description" rows="4"
+                    <textarea id="description" name="description" rows="10"
                               class="w-full input-field dark:input-field">{{ old('description', $certificate->description) }}</textarea>
                     @error('description')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -156,3 +156,47 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script src="https://cdn.ckeditor.com/ckeditor5/40.2.0/classic/ckeditor.js"></script>
+<script>
+    class EditorUploadAdapter {
+        constructor(loader) { this.loader = loader; }
+        upload() {
+            return this.loader.file.then(file => new Promise((resolve, reject) => {
+                const data = new FormData();
+                data.append('upload', file);
+                fetch('{{ route('admin.editor.upload-image') }}', {
+                    method: 'POST',
+                    headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}', 'Accept': 'application/json' },
+                    body: data,
+                    credentials: 'same-origin'
+                })
+                .then(response => response.json())
+                .then(result => {
+                    if (result.url) { resolve({ default: result.url }); }
+                    else { reject(new Error(result.message || 'Upload gagal.')); }
+                })
+                .catch(error => reject(error));
+            }));
+        }
+        abort() {}
+    }
+    function EditorUploadAdapterPlugin(editor) {
+        editor.plugins.get('FileRepository').createUploadAdapter = loader => new EditorUploadAdapter(loader);
+    }
+    ClassicEditor.create(document.querySelector('#description'), {
+        extraPlugins: [EditorUploadAdapterPlugin],
+        toolbar: {
+            items: ['heading', '|', 'bold', 'italic', 'underline', '|',
+                'alignment', '|',
+                'bulletedList', 'numberedList', '|',
+                'blockQuote', 'insertTable', '|',
+                'link', 'imageUpload', '|', 'undo', 'redo']
+        },
+        image: {
+            toolbar: ['imageTextAlternative', 'toggleImageCaption', 'imageStyle:inline', 'imageStyle:block', 'imageStyle:side']
+        }
+    }).catch(error => console.error(error));
+</script>
+@endpush

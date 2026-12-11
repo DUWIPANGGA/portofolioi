@@ -6,6 +6,7 @@ use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\CustomSectionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DevelopmentProcessController;
+use App\Http\Controllers\EditorImageController;
 use App\Http\Controllers\EducationController;
 use App\Http\Controllers\ExperienceController;
 use App\Http\Controllers\FormSubmissionController;
@@ -64,6 +65,7 @@ Route::middleware('auth')->group(function () {
         Route::resource('custom_sections', CustomSectionController::class);
         Route::resource('portfolio-stats', PortfolioStatController::class);
         Route::resource('projects', ProjectController::class);
+        Route::post('editor/upload-image', [EditorImageController::class, 'store'])->name('editor.upload-image');
         Route::resource('project-technology-pivots', ProjectTechnologyPivotController::class);
         Route::resource('testimonials', TestimonialController::class);
         Route::resource('posts', PostController::class);

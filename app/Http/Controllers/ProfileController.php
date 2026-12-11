@@ -58,6 +58,7 @@ public function update(Request $request, Profile $profile)
         'hero_bio'      => 'nullable|string|max:500',
         'bio'           => 'nullable|string',
         'avatar'        => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+        'about_image'   => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         'phone'         => 'nullable|string|max:20',
         'location'      => 'nullable|string|max:255',
         'cv'            => 'nullable|file|mimes:pdf,doc,docx|max:5120',
@@ -65,13 +66,20 @@ public function update(Request $request, Profile $profile)
         'social_links.*'=> 'nullable|url'
     ]);
 
-    $profileData = $request->except(['avatar', 'cv', 'social_links']);
+    $profileData = $request->except(['avatar', 'about_image', 'cv', 'social_links']);
 
     if ($request->hasFile('avatar')) {
         if ($user->profile && $user->profile->avatar) {
             Storage::disk('public')->delete($user->profile->avatar);
         }
         $profileData['avatar'] = $request->file('avatar')->store('avatars', 'public');
+    }
+
+    if ($request->hasFile('about_image')) {
+        if ($user->profile && $user->profile->about_image) {
+            Storage::disk('public')->delete($user->profile->about_image);
+        }
+        $profileData['about_image'] = $request->file('about_image')->store('about-images', 'public');
     }
 
     if ($request->hasFile('cv')) {

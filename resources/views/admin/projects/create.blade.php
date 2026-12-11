@@ -4,7 +4,7 @@
 @section('subtitle', 'Add a new project to your portfolio')
 
 @section('content')
-<div class="section">
+<div class="section mx-2 md:mx-4">
     <div class="neumorph-3d dark:neumorph-3d-dark rounded-xl p-6">
         <form action="{{ route('admin.projects.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
@@ -78,7 +78,7 @@
             <!-- Description -->
             <div class="mb-6">
                 <label for="description" class="block mb-2 font-medium">Description *</label>
-                <textarea name="description" id="description" rows="5" 
+                <textarea name="description" id="description" rows="10"
                           class="w-full input-field dark:input-field" required>{{ old('description') }}</textarea>
                 @error('description')
                     <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
@@ -140,3 +140,47 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script src="https://cdn.ckeditor.com/ckeditor5/40.2.0/classic/ckeditor.js"></script>
+<script>
+    class EditorUploadAdapter {
+        constructor(loader) { this.loader = loader; }
+        upload() {
+            return this.loader.file.then(file => new Promise((resolve, reject) => {
+                const data = new FormData();
+                data.append('upload', file);
+                fetch('{{ route('admin.editor.upload-image') }}', {
+                    method: 'POST',
+                    headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}', 'Accept': 'application/json' },
+                    body: data,
+                    credentials: 'same-origin'
+                })
+                .then(response => response.json())
+                .then(result => {
+                    if (result.url) { resolve({ default: result.url }); }
+                    else { reject(new Error(result.message || 'Upload gagal.')); }
+                })
+                .catch(error => reject(error));
+            }));
+        }
+        abort() {}
+    }
+    function EditorUploadAdapterPlugin(editor) {
+        editor.plugins.get('FileRepository').createUploadAdapter = loader => new EditorUploadAdapter(loader);
+    }
+    ClassicEditor.create(document.querySelector('#description'), {
+        extraPlugins: [EditorUploadAdapterPlugin],
+        toolbar: {
+            items: ['heading', '|', 'bold', 'italic', 'underline', '|',
+                'alignment', '|',
+                'bulletedList', 'numberedList', '|',
+                'blockQuote', 'insertTable', '|',
+                'link', 'imageUpload', '|', 'undo', 'redo']
+        },
+        image: {
+            toolbar: ['imageTextAlternative', 'toggleImageCaption', 'imageStyle:inline', 'imageStyle:block', 'imageStyle:side']
+        }
+    }).catch(error => console.error(error));
+</script>
+@endpush

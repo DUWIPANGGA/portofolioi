@@ -31,9 +31,9 @@
             <!-- Certificate Image -->
             <div class="lg:col-span-1">
                 @if($certificate->image)
-                    <img src="{{ Storage::url($certificate->image) }}" 
+                    <img src="{{ Storage::url($certificate->image) }}"
                          alt="{{ $certificate->title }}"
-                         class="w-full rounded-xl neumorph-inset dark:neumorph-inset-dark">
+                         class="max-w-full h-auto mx-auto block rounded-xl neumorph-inset dark:neumorph-inset-dark">
                 @else
                     <div class="w-full h-64 rounded-xl neumorph-inset dark:neumorph-inset-dark flex items-center justify-center text-primary">
                         <i class="fas fa-certificate text-8xl"></i>
@@ -105,7 +105,11 @@
                 <div>
                     <h5 class="font-medium mb-2">Description</h5>
                     <div class="prose dark:prose-invert max-w-none">
-                        {!! nl2br(e($certificate->description)) !!}
+                        @if(str_contains($certificate->description, '<'))
+                            {!! $certificate->description !!}
+                        @else
+                            {!! nl2br(e($certificate->description)) !!}
+                        @endif
                     </div>
                 </div>
                 @endif

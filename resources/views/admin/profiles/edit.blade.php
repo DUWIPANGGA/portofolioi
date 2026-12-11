@@ -103,6 +103,20 @@
                         @enderror
                     </div>
 
+                    <!-- About Image -->
+                    <div>
+                        <label for="about_image" class="block text-sm font-medium mb-2">About Me Picture</label>
+                        @if(isset($profile->about_image) && $profile->about_image)
+                        <div class="mb-3">
+                            <img src="{{ Storage::url($profile->about_image) }}" alt="About" class="w-24 h-24 rounded-xl object-cover">
+                        </div>
+                        @endif
+                        <input type="file" id="about_image" name="about_image" class="w-full input-field dark:input-field px-4 py-2">
+                        @error('about_image')
+                        <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
                     <!-- CV -->
                     <div>
                         <label for="cv" class="block text-sm font-medium mb-2">CV/Resume</label>

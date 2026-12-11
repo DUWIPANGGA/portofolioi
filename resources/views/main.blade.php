@@ -73,7 +73,7 @@
     ];
 @endphp
 
-<div class="relative mx-auto w-[calc(100%-1rem)] md:w-[calc(100%-4rem)] max-w-[1440px] my-2 md:my-6">
+<div class="relative w-full">
 
     @foreach($marginStickers as $st)
     <div class="hidden xl:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker {{ $st['side'] === 'left' ? '-left-14' : '-right-14' }} {{ $st['bg'] }}"
@@ -88,7 +88,7 @@
     @endforeach
 
     <!-- Page frame -->
-    <div class="relative w-full bg-white border-[3px] border-ink rounded-[28px] overflow-clip shadow-nb-lg z-10">
+    <div class="relative w-full bg-white border-[3px] border-ink overflow-clip shadow-nb-lg z-10">
 
     @include('partials.navbar-neo')
 
@@ -181,17 +181,14 @@
 </div>
         <div class="max-w-6xl w-full mx-auto grid md:grid-cols-2 gap-12 relative z-10 items-stretch">
             <div class="section flex flex-col justify-center pb-20">
-                <div class="mb-5">
-                    <span class="nb-badge nb-sticker bg-g-green text-white border-ink"><span class="w-2.5 h-2.5 rounded-full bg-white"></span> Available for work</span>
-                </div>
-                <h1 class="font-display text-5xl md:text-7xl font-black uppercase tracking-tight mb-4 leading-[0.98]">Hi, I'm <br><span class="nb-marker normal-case">{{ $user->name }}</span></h1>
+                <h1 class="font-display text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tight mb-4 leading-[0.98]">Hi, I'm <br><span class="nb-marker normal-case">{{ $user->name }}</span></h1>
                 <h2 class="text-xl md:text-2xl font-semibold mb-6 font-display">{{ optional($user->profile)->tagline ?? 'Embedded & Full Stack Developer' }}</h2>
-                <p class="text-lg mb-8 text-gray-700 leading-relaxed max-w-lg">
+                <p class="text-base sm:text-lg mb-8 text-gray-700 leading-relaxed max-w-lg">
                     {{ optional($user->profile)->hero_bio ?? 'I create beautiful, interactive web and embedded experiences that bridge the physical and digital worlds.' }}
                 </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="#projects" class="nb-btn nb-btn-yellow">View My Work</a>
-                    <a href="#contact" class="nb-btn">Hire Me</a>
+                <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4">
+                    <a href="#projects" class="nb-btn nb-btn-yellow w-full sm:w-auto justify-center text-center">View My Work</a>
+                    <a href="#contact" class="nb-btn w-full sm:w-auto justify-center text-center">Hire Me</a>
                 </div>
                 <div class="mt-8 flex flex-wrap items-center gap-6">
                     <div class="flex gap-3">
@@ -243,9 +240,23 @@
     </section>
 
     <!-- About Section -->
-    <section id="about" class="py-20 px-4 bg-white border-y-[3px] border-ink relative overflow-hidden">
+    <section id="about" class="py-20 px-4 bg-white border-y-[3px] border-ink relative overflow-hidden min-h-[90vh]">
         <!-- Grid lines ala hero di atas bg cloud -->
         <div class="absolute inset-0 nb-grid-lines pointer-events-none"></div>
+
+        <!-- Floating tech stickers -->
+        <div class="hidden lg:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-white" style="top: 8%; left: 2%; --r: -7deg; animation-delay: 0s;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" alt="Laravel" loading="lazy" class="w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-laravel text-2xl\'></i>'">
+        </div>
+        <div class="hidden lg:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#D6DDE7]" style="top: 14%; right: 2%; --r: 6deg; animation-delay: -1.5s;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" loading="lazy" class="w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-react text-2xl\'></i>'">
+        </div>
+        <div class="hidden lg:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#DFE6D8]" style="bottom: 10%; left: 3%; --r: 5deg; animation-delay: -2.5s;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" alt="Vue.js" loading="lazy" class="w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-vuejs text-2xl\'></i>'">
+        </div>
+        <div class="hidden lg:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#FDE8D0]" style="bottom: 16%; right: 3%; --r: -6deg; animation-delay: -0.8s;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS" loading="lazy" class="w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fas fa-wind text-2xl\'></i>'">
+        </div>
 
         <!-- Decorative shapes (hero-style, konfigurasi beda) -->
         <div class="absolute -left-12 top-20 w-28 h-28 bg-g-purple border-[3px] border-ink rounded-full rounded-br-none -rotate-6 z-0 hidden md:block"></div>
@@ -253,99 +264,109 @@
         <div class="absolute right-20 -bottom-14 w-32 h-32 bg-g-green border-[3px] border-ink rounded-full rounded-bl-none z-0 hidden lg:block"></div>
         <div class="absolute left-1/4 -bottom-8 w-16 h-16 bg-g-yellow border-[3px] border-ink rounded-full z-0 hidden lg:block"></div>
 
-        <div class="max-w-6xl mx-auto relative z-10">
+        <div class="relative z-10 max-w-6xl mx-auto">
             <!-- Header ala hero: badge chip + judul besar uppercase + subtitle -->
             <div class="text-center mb-16 section">
                 <h2 class="font-display text-4xl md:text-6xl font-black uppercase tracking-tight mb-4">About <span class="nb-marker">Me</span></h2>
                 <p class="text-gray-700 max-w-2xl mx-auto">{{ optional($user->profile)->title ?? 'Get to know the person behind the code' }}</p>
             </div>
 
-            <div class="grid md:grid-row-2 gap-12 items-center">
-                <div class="section relative" style="transition-delay: 0.1s">
-                    <!-- Sticker sudut kartu -->
+            <!-- Foto kiri | About Me kanan (hero-style) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <!-- Foto kiri (pentagon seperti hero, gambar dari upload terpisah) -->
+                <div class="section relative order-1 flex items-center justify-center min-w-0" style="transition-delay: 0.1s">
                     <span class="absolute -top-4 -right-3 nb-badge nb-sticker-r bg-g-red text-white z-10"><i class="fas fa-hand-sparkles"></i> Hi there!</span>
-                    <div class="relative bg-white border-[3px] border-ink rounded-[26px] rounded-tr-none shadow-nb overflow-hidden -rotate-1 hover:rotate-0 hover:-translate-y-1.5 hover:shadow-nb-lg transition duration-300">
-                        <!-- Header band -->
-                        <div class="flex items-center gap-4 p-5 md:p-6 bg-[#D6DDE7] border-b-[3px] border-ink">
+                    <div class="relative hero-photo -rotate-2 group">
+                        <div class="relative">
+                            <div class="w-64 h-80 md:w-[20rem] md:h-[26rem] lg:w-[24rem] lg:h-[30rem] bg-ink"
+                                 style="clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);">
+                                <div class="w-full h-full bg-g-gray overflow-hidden"
+                                     style="margin: 3px; clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);">
+                                    <img src="{{ optional($user->profile)->about_image ? asset('storage/' . optional($user->profile)->about_image) : (optional($user->profile)->avatar ? asset('storage/' . optional($user->profile)->avatar) : asset('assets/main.jpg')) }}"
+                                         alt="{{ $user->name }}"
+                                         class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
+                                         onerror="this.onerror=null;this.src='{{ asset('assets/default-avatar.png') }}'">
+                                </div>
+                            </div>
+                        </div>
+                        <span class="absolute -bottom-3.5 left-2 nb-badge nb-sticker bg-g-green text-white text-[10px]"><i class="fas fa-camera"></i> That's me</span>
+                    </div>
+                </div>
+
+                <!-- About Me konten kanan -->
+                <div class="space-y-6 min-w-0 order-2">
+                    <div class="relative bg-white border-[3px] border-ink rounded-[26px] shadow-nb overflow-hidden p-6 md:p-8">
+                        <div class="flex items-center gap-4 mb-6">
                             <div class="nb-icon-box nb-ib-blue w-14 h-14 shrink-0">
                                 <i class="fas fa-user-astronaut text-2xl"></i>
                             </div>
                             <div class="min-w-0">
-                                <h3 class="font-display text-2xl font-bold">About Me</h3>
+                                <h3 class="font-display text-2xl md:text-3xl font-bold">About Me</h3>
                                 <p class="text-sm text-gray-600 truncate">{{ optional($user->profile)->tagline ?? 'Embedded & Full Stack Developer' }}</p>
                             </div>
                             <span class="ml-auto nb-badge bg-g-yellow hidden sm:inline-flex shrink-0"><i class="fas fa-code"></i> Developer</span>
                         </div>
-
-                        <div class="p-5 md:p-7">
-                            <!-- Foto di samping quote -->
-                            <div class="grid sm:grid-cols-[13rem_1fr] gap-5 items-center mb-6">
-                                <div class="relative w-40 sm:w-full mx-auto sm:mx-0 -rotate-2" style="filter: drop-shadow(6px 6px 0 #000);">
-                                    <div class="border-[3px] border-ink rounded-[20px] rounded-br-none overflow-hidden bg-white h-48">
-                                        <img src="{{ optional($user->profile)->avatar ? asset('storage/' . $user->profile->avatar) : asset('assets/main.jpg') }}"
-                                             alt="{{ $user->name }}"
-                                             class="w-full h-full object-cover object-top"
-                                             onerror="this.onerror=null;this.src='{{ asset('assets/default-avatar.png') }}'">
-                                    </div>
-                                    <span class="absolute -bottom-3.5 left-2 nb-badge nb-sticker bg-g-green text-white text-[10px]"><i class="fas fa-camera"></i> That's me</span>
-                                </div>
-
-                                <div class="nb-press p-5 md:p-6 relative">
-                                    <i class="fas fa-quote-left text-g-yellow text-3xl absolute top-4 left-4"></i>
-                                    <p class="text-gray-700 leading-relaxed relative z-10 pl-6 pt-2 text-base">
-                                        {{ optional($user->profile)->bio ?? "Hi! I'm a passionate developer who blends embedded systems and modern web technologies to build seamless full-stack experiences. From microcontrollers to cloud APIs, I love crafting solutions that are both technically robust and visually compelling." }}
-                                    </p>
-                                    <i class="fas fa-quote-right text-g-yellow text-3xl absolute bottom-4 right-4"></i>
-
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div class="neumorph-btn p-4 flex items-center gap-3 bg-white">
-                                    <div class="nb-icon-box nb-ib-blue w-10 h-10 shrink-0">
-                                        <i class="fas fa-id-card text-sm"></i>
-                                    </div>
-                                    <div class="overflow-hidden">
-                                        <h4 class="text-[10px] text-gray-500 uppercase tracking-widest mb-0.5 font-bold">Name</h4>
-                                        <p class="font-semibold text-sm truncate">{{ $user->name }}</p>
-                                    </div>
-                                </div>
-                                <div class="neumorph-btn p-4 flex items-center gap-3 bg-white">
-                                    <div class="nb-icon-box nb-ib-yellow w-10 h-10 shrink-0">
-                                        <i class="fas fa-envelope text-sm"></i>
-                                    </div>
-                                    <div class="overflow-hidden">
-                                        <h4 class="text-[10px] text-gray-500 uppercase tracking-widest mb-0.5 font-bold">Email</h4>
-                                        <p class="font-semibold text-sm truncate">{{ $user->email }}</p>
-                                    </div>
-                                </div>
-                                @if(optional($user->profile)->phone)
-                                <div class="neumorph-btn p-4 flex items-center gap-3 bg-white">
-                                    <div class="nb-icon-box nb-ib-green w-10 h-10 shrink-0">
-                                        <i class="fas fa-phone-alt text-sm"></i>
-                                    </div>
-                                    <div class="overflow-hidden">
-                                        <h4 class="text-[10px] text-gray-500 uppercase tracking-widest mb-0.5 font-bold">Phone</h4>
-                                        <p class="font-semibold text-sm truncate">{{ $user->profile->phone }}</p>
-                                    </div>
-                                </div>
-                                @endif
-                                @if(optional($user->profile)->location)
-                                <div class="neumorph-btn p-4 flex items-center gap-3 bg-white">
-                                    <div class="nb-icon-box nb-ib-red w-10 h-10 shrink-0">
-                                        <i class="fas fa-map-marker-alt text-sm"></i>
-                                    </div>
-                                    <div class="overflow-hidden">
-                                        <h4 class="text-[10px] text-gray-500 uppercase tracking-widest mb-0.5 font-bold">Location</h4>
-                                        <p class="font-semibold text-sm truncate">{{ $user->profile->location }}</p>
-                                    </div>
-                                </div>
-                                @endif
-                            </div>
+                        <div class="nb-press p-6 relative">
+                            <i class="fas fa-quote-left text-g-yellow text-3xl absolute top-4 left-4"></i>
+                            <p class="text-gray-700 leading-relaxed relative z-10 pl-6 pt-2 text-base md:text-lg">
+                                {{ optional($user->profile)->bio ?? "Hi! I'm a passionate developer who blends embedded systems and modern web technologies to build seamless full-stack experiences. From microcontrollers to cloud APIs, I love crafting solutions that are both technically robust and visually compelling." }}
+                            </p>
+                            <i class="fas fa-quote-right text-g-yellow text-3xl absolute bottom-4 right-4"></i>
                         </div>
                     </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="neumorph-btn p-4 flex items-center gap-3 bg-white">
+                            <div class="nb-icon-box nb-ib-blue w-10 h-10 shrink-0">
+                                <i class="fas fa-id-card text-sm"></i>
+                            </div>
+                            <div class="overflow-hidden">
+                                <h4 class="text-[10px] text-gray-500 uppercase tracking-widest mb-0.5 font-bold">Name</h4>
+                                <p class="font-semibold text-sm truncate">{{ $user->name }}</p>
+                            </div>
+                        </div>
+                        <div class="neumorph-btn p-4 flex items-center gap-3 bg-white">
+                            <div class="nb-icon-box nb-ib-yellow w-10 h-10 shrink-0">
+                                <i class="fas fa-envelope text-sm"></i>
+                            </div>
+                            <div class="overflow-hidden">
+                                <h4 class="text-[10px] text-gray-500 uppercase tracking-widest mb-0.5 font-bold">Email</h4>
+                                <p class="font-semibold text-sm truncate">{{ $user->email }}</p>
+                            </div>
+                        </div>
+                        @if(optional($user->profile)->phone)
+                        <div class="neumorph-btn p-4 flex items-center gap-3 bg-white">
+                            <div class="nb-icon-box nb-ib-green w-10 h-10 shrink-0">
+                                <i class="fas fa-phone-alt text-sm"></i>
+                            </div>
+                            <div class="overflow-hidden">
+                                <h4 class="text-[10px] text-gray-500 uppercase tracking-widest mb-0.5 font-bold">Phone</h4>
+                                <p class="font-semibold text-sm truncate">{{ $user->profile->phone }}</p>
+                            </div>
+                        </div>
+                        @endif
+                        @if(optional($user->profile)->location)
+                        <div class="neumorph-btn p-4 flex items-center gap-3 bg-white">
+                            <div class="nb-icon-box nb-ib-red w-10 h-10 shrink-0">
+                                <i class="fas fa-map-marker-alt text-sm"></i>
+                            </div>
+                            <div class="overflow-hidden">
+                                <h4 class="text-[10px] text-gray-500 uppercase tracking-widest mb-0.5 font-bold">Location</h4>
+                                <p class="font-semibold text-sm truncate">{{ $user->profile->location }}</p>
+                            </div>
+                        </div>
+                        @endif
+                    </div>
                 </div>
-                <div class="relative mt-10 journey-section nb-grid-bg bg-white border-[3px] border-ink rounded-[24px] shadow-nb px-4 md:px-8 py-8">
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Journey Section -->
+    <section id="journey" class="py-20 px-4 bg-[#EEF2F7] border-b-[3px] border-ink relative overflow-hidden">
+        <div class="absolute inset-0 nb-grid-lines pointer-events-none"></div>
+        <div class="relative z-10 max-w-6xl mx-auto">
+                <div class="relative journey-section">
                     <h3 class="font-display text-2xl font-bold mb-10 text-center">Professional <span class="nb-marker">Journey</span></h3>
 
                     <!-- Timeline container: single col on mobile, zig-zag on md+ -->
@@ -402,9 +423,14 @@
                         @endforelse
                     </div>
                 </div>
+        </div>
+    </section>
 
-                <!-- Education Journey -->
-                <div class="relative mt-16 nb-grid-bg bg-white border-[3px] border-ink rounded-[24px] shadow-nb px-4 md:px-8 py-8">
+    <!-- Education Journey Section -->
+    <section id="education" class="py-20 px-4 bg-white border-b-[3px] border-ink relative overflow-hidden">
+        <div class="absolute inset-0 nb-grid-lines pointer-events-none"></div>
+        <div class="relative z-10 max-w-6xl mx-auto">
+                <div class="relative education-section">
                     <h3 class="font-display text-2xl font-bold mb-10 text-center">Education <span class="nb-marker">Journey</span></h3>
 
                     <div class="relative">
@@ -477,13 +503,26 @@
                         @endforelse
                     </div>
                 </div>
-            </div>
         </div>
     </section>
 
     <!-- Skills Section -->
-    <section id="skills" class="py-20 px-4">
-        <div class="max-w-6xl mx-auto">
+    <section id="skills" class="py-20 px-4 relative overflow-hidden">
+        <!-- Floating tech stickers -->
+        <div class="hidden lg:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-white" style="top: 10%; left: 2%; --r: -6deg; animation-delay: 0s;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP" loading="lazy" class="w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-php text-2xl\'></i>'">
+        </div>
+        <div class="hidden lg:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#D6DDE7]" style="top: 16%; right: 2%; --r: 7deg; animation-delay: -1.2s;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" loading="lazy" class="w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fas fa-database text-2xl\'></i>'">
+        </div>
+        <div class="hidden lg:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#F4E0D9]" style="bottom: 12%; left: 3%; --r: 5deg; animation-delay: -2s;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" loading="lazy" class="w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-node-js text-2xl\'></i>'">
+        </div>
+        <div class="hidden lg:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#DFE6D8]" style="bottom: 18%; right: 3%; --r: -7deg; animation-delay: -0.6s;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" loading="lazy" class="w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-git-alt text-2xl\'></i>'">
+        </div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
             <h2 class="font-display text-3xl md:text-5xl font-bold text-center mb-4 section">My <span class="nb-marker">Expertise</span></h2>
             <p class="text-center text-gray-700 max-w-2xl mx-auto mb-12 section">Technologies I work with and interactive services I deliver</p>
 
@@ -541,15 +580,15 @@
                         </div>
 
                         <!-- Skill Category Filter Buttons -->
-                        <div class="flex flex-wrap gap-2" id="skillFilters">
+                        <div class="flex gap-2 overflow-x-auto sm:flex-wrap sm:overflow-visible no-scrollbar -mx-1 px-1 py-1" id="skillFilters">
                             <button onclick="filterSkillCards('all', this)" 
-                                    class="skill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold border-2 border-ink bg-ink text-white shadow-nb-sm transition">
+                                    class="skill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold border-2 border-ink shrink-0 bg-ink text-white shadow-nb-sm transition">
                                 Semua ({{ $user->skills->count() }})
                             </button>
                             @foreach($skillsByCategory as $category => $items)
                                 @php $catMeta = $categoryLabels[$category] ?? ['label' => ucfirst($category), 'icon' => 'fa-code']; @endphp
                                 <button onclick="filterSkillCards('{{ $category }}', this)" 
-                                        class="skill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold border-2 border-ink bg-white text-ink hover:bg-gray-100 transition flex items-center gap-1.5">
+                                        class="skill-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold border-2 border-ink shrink-0 bg-white text-ink hover:bg-gray-100 transition flex items-center gap-1.5">
                                     <i class="fas {{ $catMeta['icon'] }} text-[11px]"></i>
                                     <span>{{ $catMeta['label'] }}</span>
                                     <span class="text-[10px] opacity-70">({{ $items->count() }})</span>
@@ -562,7 +601,7 @@
                         <p class="text-gray-500 text-center py-8">Belum ada skill yang ditambahkan.</p>
                     @else
                         <!-- Skills Cards Grid -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" id="skillGrid">
+                        <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4" id="skillGrid">
                             @foreach($user->skills as $skill)
                                 @php
                                     $catMeta = $categoryLabels[$skill->category] ?? ['label' => ucfirst($skill->category), 'color' => 'nb-ib-blue', 'icon' => 'fa-code'];
@@ -573,10 +612,10 @@
                                     $tierColor = $skill->level_badge_class;
                                     $progressColor = $skill->level_progress_color;
                                 @endphp
-                                <div class="skill-card-neo p-4 flex flex-col justify-between group hover:-translate-y-1 transition duration-200" 
+                                <div class="skill-card-neo p-4 flex flex-col justify-between group hover:-translate-y-1 transition duration-200 text-center sm:text-left"
                                      data-category="{{ $skill->category }}">
                                     <div>
-                                        <div class="flex items-center justify-between mb-3">
+                                        <div class="flex items-center justify-center sm:justify-between mb-3">
                                             <div class="w-10 h-10 rounded-xl border-2 border-ink flex items-center justify-center bg-gray-50 group-hover:bg-amber-50 group-hover:rotate-6 transition duration-300">
                                                 @if($skillLogo)
                                                     <img src="{{ $skillLogo }}" alt="{{ $skill->name }}" class="w-6 h-6 object-contain" loading="lazy">
@@ -586,7 +625,7 @@
                                                     <i class="fas fa-terminal text-lg text-ink"></i>
                                                 @endif
                                             </div>
-                                            <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md border border-ink {{ $tierColor }}">
+                                            <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md border border-ink hidden sm:block {{ $tierColor }}">
                                                 {{ $tier }}
                                             </span>
                                         </div>
@@ -652,7 +691,7 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 section" style="transition-delay: 0.15s">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 section" style="transition-delay: 0.15s">
                 @forelse($user->services as $index => $service)
                     @php
                         $cardThemes = ['', 'flip-card-blue', 'flip-card-green', 'flip-card-yellow'];
@@ -670,14 +709,14 @@
                                 </div>
 
                                 <div class="my-auto py-2">
-                                    <div class="w-16 h-16 rounded-2xl border-2 border-ink bg-white/90 text-ink mx-auto flex items-center justify-center text-2xl shadow-nb-sm mb-4">
+                                    <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl border-2 border-ink bg-white/90 text-ink mx-auto flex items-center justify-center text-xl sm:text-2xl shadow-nb-sm mb-4">
                                         @if($service->icon)
                                             <i class="{{ $service->icon }}"></i>
                                         @else
                                             <i class="fas fa-laptop-code"></i>
                                         @endif
                                     </div>
-                                    <h4 class="title font-display text-xl md:text-2xl font-black mb-2 px-2">
+                                    <h4 class="title font-display text-base sm:text-xl md:text-2xl font-black mb-2 px-2">
                                         {{ $service->title }}
                                     </h4>
                                 </div>
@@ -713,7 +752,7 @@
                         </div>
                     </div>
                 @empty
-                    <div class="col-span-4 text-center py-12">
+                    <div class="col-span-2 lg:col-span-4 text-center py-12">
                         <p class="text-gray-500">Belum ada layanan yang ditambahkan.</p>
                     </div>
                 @endforelse
@@ -767,33 +806,33 @@
             @endphp
 
             <!-- Category Filter Tabs -->
-            <div class="flex flex-wrap justify-center gap-2 mb-12 section" id="achievementFilters">
+            <div class="flex gap-2 mb-10 sm:mb-12 overflow-x-auto sm:flex-wrap sm:justify-center no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 section" id="achievementFilters">
                 <button onclick="filterAchievements('all', this)" 
-                        class="achievement-tab-btn px-4 py-2 rounded-xl text-xs font-bold border-2 border-ink bg-ink text-white shadow-nb-sm transition flex items-center gap-2">
+                        class="achievement-tab-btn px-4 py-2 rounded-xl text-xs font-bold border-2 border-ink shrink-0 bg-ink text-white shadow-nb-sm transition flex items-center gap-2">
                     <i class="fas fa-th-large"></i> Semua ({{ $totalCount }})
                 </button>
                 <button onclick="filterAchievements('speaker', this)" 
-                        class="achievement-tab-btn px-4 py-2 rounded-xl text-xs font-bold border-2 border-ink bg-white text-ink hover:bg-purple-50 transition flex items-center gap-2">
+                        class="achievement-tab-btn px-4 py-2 rounded-xl text-xs font-bold border-2 border-ink shrink-0 bg-white text-ink hover:bg-purple-50 transition flex items-center gap-2">
                     <i class="fas fa-microphone-alt text-purple-600"></i> Speaker & Pemateri ({{ $speakerCount }})
                 </button>
                 <button onclick="filterAchievements('competition', this)" 
-                        class="achievement-tab-btn px-4 py-2 rounded-xl text-xs font-bold border-2 border-ink bg-white text-ink hover:bg-amber-50 transition flex items-center gap-2">
+                        class="achievement-tab-btn px-4 py-2 rounded-xl text-xs font-bold border-2 border-ink shrink-0 bg-white text-ink hover:bg-amber-50 transition flex items-center gap-2">
                     <i class="fas fa-trophy text-amber-500"></i> Kompetisi & Lomba ({{ $compCount }})
                 </button>
                 <button onclick="filterAchievements('certification', this)" 
-                        class="achievement-tab-btn px-4 py-2 rounded-xl text-xs font-bold border-2 border-ink bg-white text-ink hover:bg-blue-50 transition flex items-center gap-2">
+                        class="achievement-tab-btn px-4 py-2 rounded-xl text-xs font-bold border-2 border-ink shrink-0 bg-white text-ink hover:bg-blue-50 transition flex items-center gap-2">
                     <i class="fas fa-certificate text-blue-500"></i> Sertifikasi ({{ $certCount }})
                 </button>
                 @if($awardCount > 0)
                 <button onclick="filterAchievements('award', this)" 
-                        class="achievement-tab-btn px-4 py-2 rounded-xl text-xs font-bold border-2 border-ink bg-white text-ink hover:bg-emerald-50 transition flex items-center gap-2">
+                        class="achievement-tab-btn px-4 py-2 rounded-xl text-xs font-bold border-2 border-ink shrink-0 bg-white text-ink hover:bg-emerald-50 transition flex items-center gap-2">
                     <i class="fas fa-medal text-emerald-500"></i> Penghargaan ({{ $awardCount }})
                 </button>
                 @endif
             </div>
 
             <!-- Achievements & Certificates Grid -->
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="achievementGrid">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8" id="achievementGrid">
                 <!-- Achievements (Speaker, Competition, Award, etc) -->
                 @foreach($user->achievements as $achievement)
                     @php
@@ -993,8 +1032,8 @@
     </section>
 
     <!-- ═══ ACHIEVEMENT & SPEAKER DETAIL MODAL ═══ -->
-    <div id="achievementModal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden p-4" onclick="if(event.target===this)closeAchievementModal()">
-        <div class="w-full max-w-3xl max-h-[92vh] overflow-y-auto relative bg-white rounded-3xl" onclick="event.stopPropagation()">
+    <div id="achievementModal" class="fixed inset-0 bg-black/90 flex items-center justify-center z-50 hidden" onclick="if(event.target===this)closeAchievementModal()">
+        <div class="w-full h-full overflow-y-auto relative bg-white" onclick="event.stopPropagation()">
             <button onclick="closeAchievementModal()" class="absolute top-4 right-4 neumorph-btn w-10 h-10 rounded-full flex items-center justify-center hover:bg-g-red hover:text-white transition z-20 bg-white shadow-md">
                 <i class="fas fa-times"></i>
             </button>
@@ -1005,23 +1044,56 @@
     </div>
 
     <!-- ═══ PROJECT DETAIL MODAL ═══ -->
-    <div id="projectModal" class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 hidden p-4" onclick="if(event.target===this)closeProjectModal()">
-        <div class="w-full max-w-2xl max-h-[92vh] overflow-y-auto relative bg-white rounded-3xl" onclick="event.stopPropagation()">
-            <button onclick="closeProjectModal()" class="absolute top-4 right-4 neumorph-btn w-10 h-10 rounded-full flex items-center justify-center hover:bg-g-red hover:text-white transition z-10 bg-white shadow-md">
-                <i class="fas fa-times"></i>
-            </button>
+    <div id="projectModal" class="fixed inset-0 bg-black/90 z-50 hidden" onclick="if(event.target===this)closeProjectModal()">
+        <button onclick="closeProjectModal()" class="absolute top-4 right-4 neumorph-btn w-10 h-10 rounded-full flex items-center justify-center hover:bg-g-red hover:text-white transition z-20 bg-white shadow-md">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="w-full h-full overflow-y-auto relative bg-white" onclick="event.stopPropagation()">
             <div id="projectModalContent" class="p-0">
                 <!-- Populated by JS -->
             </div>
         </div>
     </div>
     <!-- Projects Section -->
-    <section id="projects" class="py-20 px-4">
-        <div class="max-w-6xl mx-auto">
+    <section id="projects" class="py-20 px-4 relative overflow-hidden">
+        <!-- Grid lines background -->
+        <div class="absolute inset-0 nb-grid-lines pointer-events-none"></div>
+
+        <!-- Scrolling tech strip (atas, seperti hero) -->
+        <div class="skill-scroll-container absolute top-8 -right-5 z-0 -translate-y-1/2 rotate-[10deg]">
+            <div class="skill-scroll-track skill-tilt-2">
+                @foreach($floatingTech as $tech)
+                <div class="skill-scroll-item skill-no-interaction">
+                    @if($tech['img'])
+                    <img src="{{ $tech['img'] }}" alt="{{ $tech['name'] }}" loading="lazy" class="skill-scroll-img"
+                         onerror="this.outerHTML='<i class=\'{{ $tech['icon'] }} skill-scroll-icon\'></i>'">
+                    @else
+                    <i class="{{ $tech['icon'] }} skill-scroll-icon"></i>
+                    @endif
+                    <span class="skill-scroll-name">{{ $tech['name'] }}</span>
+                </div>
+                @endforeach
+
+                <!-- Duplicate for seamless looping -->
+                @foreach($floatingTech as $tech)
+                <div class="skill-scroll-item skill-no-interaction">
+                    @if($tech['img'])
+                    <img src="{{ $tech['img'] }}" alt="{{ $tech['name'] }}" loading="lazy" class="skill-scroll-img"
+                         onerror="this.outerHTML='<i class=\'{{ $tech['icon'] }} skill-scroll-icon\'></i>'">
+                    @else
+                    <i class="{{ $tech['icon'] }} skill-scroll-icon"></i>
+                    @endif
+                    <span class="skill-scroll-name">{{ $tech['name'] }}</span>
+                </div>
+                @endforeach
+            </div>
+        </div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
             <h2 class="font-display text-3xl md:text-5xl font-bold text-center mb-4 section">Project <span class="nb-marker">Portfolio</span></h2>
             <p class="text-center text-gray-700 max-w-2xl mx-auto mb-16 section">Selected works demonstrating my capabilities</p>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8">
 
                 @forelse($user->projects as $project)
                 @php
@@ -1044,7 +1116,7 @@
                         'technologies' => $pTechs,
                     ];
                 @endphp
-                <div class="section cursor-pointer" onclick="openProjectModal(this)" data-project='{{ json_encode($projectData) }}'>
+                <div class="section cursor-pointer min-w-0" onclick="openProjectModal(this)" data-project='{{ json_encode($projectData) }}'>
                     <div class="neumorph-3d overflow-hidden neumorph-hover h-full flex flex-col bg-white">
                         <div class="relative h-48 overflow-hidden border-b-[3px] border-ink">
                             @if($project->image_path)
@@ -1068,14 +1140,14 @@
                         </div>
                         <div class="p-5 flex-grow">
                             <div class="flex justify-between items-start mb-2">
-                                <h3 class="font-display text-lg font-bold line-clamp-1">{{ $project->title }}</h3>
+                                <h3 class="font-display text-lg font-bold line-clamp-1 min-w-0">{{ $project->title }}</h3>
                                 @if($project->project_date)
                                 <span class="nb-badge text-[10px] shrink-0 ml-2">
                                     {{ \Carbon\Carbon::parse($project->project_date)->format('Y') }}
                                 </span>
                                 @endif
                             </div>
-                            <p class="text-gray-700 text-sm mb-3 line-clamp-2">{{ $project->description }}</p>
+                            <p class="text-gray-700 text-sm mb-3 line-clamp-2">{{ \Illuminate\Support\Str::limit(strip_tags($project->description), 140) }}</p>
                             @if(!empty($pTechs))
                             <div class="flex flex-wrap gap-1.5">
                                 @foreach(array_slice($pTechs, 0, 4) as $t)
@@ -1094,19 +1166,49 @@
                     </div>
                 </div>
                 @empty
-                <p class="text-gray-700 col-span-3 text-center">No projects added yet.</p>
+                <p class="text-gray-700 col-span-1 md:col-span-2 lg:col-span-3 text-center">No projects added yet.</p>
                 @endforelse
+            </div>
+        </div>
+
+        <!-- Scrolling tech strip (bawah grid, seperti hero) -->
+        <div class="skill-scroll-container absolute bottom-2 left-5 z-0 -translate-y-1/2 rotate-[5deg]">
+            <div class="skill-scroll-track-right skill-tilt-2">
+                @foreach($floatingTech as $tech)
+                <div class="skill-scroll-item skill-no-interaction">
+                    @if($tech['img'])
+                    <img src="{{ $tech['img'] }}" alt="{{ $tech['name'] }}" loading="lazy" class="skill-scroll-img"
+                         onerror="this.outerHTML='<i class=\'{{ $tech['icon'] }} skill-scroll-icon\'></i>'">
+                    @else
+                    <i class="{{ $tech['icon'] }} skill-scroll-icon"></i>
+                    @endif
+                    <span class="skill-scroll-name">{{ $tech['name'] }}</span>
+                </div>
+                @endforeach
+
+                <!-- Duplicate for seamless looping -->
+                @foreach($floatingTech as $tech)
+                <div class="skill-scroll-item skill-no-interaction">
+                    @if($tech['img'])
+                    <img src="{{ $tech['img'] }}" alt="{{ $tech['name'] }}" loading="lazy" class="skill-scroll-img"
+                         onerror="this.outerHTML='<i class=\'{{ $tech['icon'] }} skill-scroll-icon\'></i>'">
+                    @else
+                    <i class="{{ $tech['icon'] }} skill-scroll-icon"></i>
+                    @endif
+                    <span class="skill-scroll-name">{{ $tech['name'] }}</span>
+                </div>
+                @endforeach
             </div>
         </div>
     </section>
 
     <!-- Testimonials Section -->
-    <section id="testimonials" class="py-20 px-4 overflow-hidden bg-white border-y-[3px] border-ink">
+    <section id="testimonials" class="py-14 md:py-20 px-4 overflow-hidden bg-white border-y-[3px] border-ink">
         <div class="max-w-6xl mx-auto">
             <h2 class="font-display text-3xl md:text-5xl font-bold text-center mb-4 section">
                 Client <span class="nb-marker">Testimonials</span>
             </h2>
-            <p class="text-center text-gray-700 max-w-2xl mx-auto mb-16 section">
+            <p class="text-center text-gray-700 max-w-2xl mx-auto mb-10 md:mb-16 section">
                 What people say about working with me
             </p>
         </div>
@@ -1114,15 +1216,15 @@
         <!-- Horizontal Scroll Wrapper -->
         <div class="relative">
             <!-- Fade edges -->
-            <div class="absolute left-0 top-0 h-full w-24 bg-gradient-to-r from-g-cloud to-transparent z-10 pointer-events-none"></div>
-            <div class="absolute right-0 top-0 h-full w-24 bg-gradient-to-l from-g-cloud to-transparent z-10 pointer-events-none"></div>
+            <div class="absolute left-0 top-0 h-full w-10 sm:w-24 bg-gradient-to-r from-g-cloud to-transparent z-10 pointer-events-none"></div>
+            <div class="absolute right-0 top-0 h-full w-10 sm:w-24 bg-gradient-to-l from-g-cloud to-transparent z-10 pointer-events-none"></div>
 
             <!-- Scroll track -->
-            <div id="testimonialsTrack" class="flex gap-6 cursor-grab select-none py-4"
+            <div id="testimonialsTrack" class="flex gap-4 sm:gap-6 cursor-grab select-none py-4"
                  style="overflow-x: auto; scroll-behavior: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none;">
                 
                 @forelse($user->testimonials as $testimonial)
-                <div class="testimonial-card neumorph-3d p-7 flex-shrink-0 bg-white" style="width: 360px;">
+                <div class="testimonial-card neumorph-3d p-5 sm:p-7 flex-shrink-0 bg-white w-[82vw] max-w-[360px]">
                     <!-- Header -->
                     <div class="flex items-center mb-5">
                         <div class="w-14 h-14 rounded-xl overflow-hidden mr-4 border-[3px] border-ink shrink-0">
@@ -1134,7 +1236,7 @@
                             </div>
                             @endif
                         </div>
-                        <div class="overflow-hidden">
+                        <div class="overflow-hidden flex-1 min-w-0">
                             <h4 class="font-bold truncate font-display">{{ $testimonial->client_name }}</h4>
                             <p class="text-gray-600 text-xs truncate">
                                 {{ $testimonial->client_position }}@if($testimonial->client_company), {{ $testimonial->client_company }}@endif
@@ -1169,7 +1271,7 @@
 
                 <!-- Duplicate for seamless loop -->
                 @foreach($user->testimonials as $testimonial)
-                <div class="testimonial-card neumorph-3d p-7 flex-shrink-0 bg-white" style="width: 360px;">
+                <div class="testimonial-card neumorph-3d p-5 sm:p-7 flex-shrink-0 bg-white w-[82vw] max-w-[360px]">
                     <div class="flex items-center mb-5">
                         <div class="w-14 h-14 rounded-xl overflow-hidden mr-4 border-[3px] border-ink shrink-0">
                             @if($testimonial->client_avatar)
@@ -1180,7 +1282,7 @@
                             </div>
                             @endif
                         </div>
-                        <div class="overflow-hidden">
+                        <div class="overflow-hidden flex-1 min-w-0">
                             <h4 class="font-bold truncate font-display">{{ $testimonial->client_name }}</h4>
                             <p class="text-gray-600 text-xs truncate">
                                 {{ $testimonial->client_position }}@if($testimonial->client_company), {{ $testimonial->client_company }}@endif
@@ -1211,15 +1313,32 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-20 px-4">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="font-display text-3xl md:text-5xl font-bold text-center mb-4 section">Let's <span class="nb-marker">Connect</span></h2>
-            <p class="text-center text-gray-700 max-w-2xl mx-auto mb-16 section">Get in touch for project inquiries or collaboration opportunities</p>
+    <section id="contact" class="py-14 md:py-20 px-4 relative overflow-hidden">
+        <!-- Grid lines background -->
+        <div class="absolute inset-0 nb-grid-lines pointer-events-none"></div>
 
-            <div class="grid md:grid-cols-2 gap-8">
+        <!-- Floating tech stickers -->
+        <div class="hidden lg:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-white" style="top: 12%; left: 2%; --r: -6deg; animation-delay: 0s;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy" class="w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-js text-2xl\'></i>'">
+        </div>
+        <div class="hidden lg:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#D6DDE7]" style="top: 18%; right: 2%; --r: 6deg; animation-delay: -1.4s;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" loading="lazy" class="w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-python text-2xl\'></i>'">
+        </div>
+        <div class="hidden lg:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#FDE8D0]" style="bottom: 14%; left: 3%; --r: 6deg; animation-delay: -2.2s;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" loading="lazy" class="w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-html5 text-2xl\'></i>'">
+        </div>
+        <div class="hidden lg:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#DFE6D8]" style="bottom: 20%; right: 3%; --r: -5deg; animation-delay: -1s;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" loading="lazy" class="w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-css3-alt text-2xl\'></i>'">
+        </div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+            <h2 class="font-display text-3xl md:text-5xl font-bold text-center mb-4 section">Let's <span class="nb-marker">Connect</span></h2>
+            <p class="text-center text-gray-700 max-w-2xl mx-auto mb-10 md:mb-16 section">Get in touch for project inquiries or collaboration opportunities</p>
+
+            <div class="grid md:grid-cols-2 gap-5 md:gap-8">
                 <!-- Left: Contact Info -->
-                <div class="section" style="transition-delay: 0.1s">
-                    <div class="neumorph-3d p-8 flex flex-col gap-5 h-full bg-white">
+                <div class="section min-w-0" style="transition-delay: 0.1s">
+                    <div class="neumorph-3d p-5 sm:p-8 flex flex-col gap-5 h-full bg-white">
                         <h3 class="font-display text-2xl font-bold mb-2">Contact Information</h3>
 
                         <!-- Email -->
@@ -1227,7 +1346,7 @@
                             <div class="nb-icon-box nb-ib-blue w-12 h-12">
                                 <i class="fas fa-envelope"></i>
                             </div>
-                            <div class="overflow-hidden">
+                            <div class="overflow-hidden flex-1 min-w-0">
                                 <h4 class="text-[10px] text-gray-500 uppercase tracking-widest mb-0.5 font-bold">Email</h4>
                                 <p class="font-semibold text-sm truncate">{{ $user->email }}</p>
                             </div>
@@ -1239,7 +1358,7 @@
                             <div class="nb-icon-box nb-ib-green w-12 h-12">
                                 <i class="fas fa-phone-alt"></i>
                             </div>
-                            <div class="overflow-hidden">
+                            <div class="overflow-hidden flex-1 min-w-0">
                                 <h4 class="text-[10px] text-gray-500 uppercase tracking-widest mb-0.5 font-bold">Phone</h4>
                                 <p class="font-semibold text-sm truncate">{{ $user->profile->phone }}</p>
                             </div>
@@ -1252,7 +1371,7 @@
                             <div class="nb-icon-box nb-ib-red w-12 h-12">
                                 <i class="fas fa-map-marker-alt"></i>
                             </div>
-                            <div class="overflow-hidden">
+                            <div class="overflow-hidden flex-1 min-w-0">
                                 <h4 class="text-[10px] text-gray-500 uppercase tracking-widest mb-0.5 font-bold">Location</h4>
                                 <p class="font-semibold text-sm truncate">{{ $user->profile->location }}</p>
                             </div>
@@ -1282,8 +1401,8 @@
                 </div>
 
                 <!-- Right: Contact Form -->
-                <div class="section" style="transition-delay: 0.2s">
-                    <div class="neumorph-3d p-8 h-full bg-white">
+                <div class="section min-w-0" style="transition-delay: 0.2s">
+                    <div class="neumorph-3d p-5 sm:p-8 h-full bg-white">
                         <h3 class="font-display text-2xl font-bold mb-6">Send Me a Message</h3>
                         <form class="space-y-5" id="contactForm">
                             @csrf
@@ -1557,58 +1676,51 @@ function showProjectPage(n) {
 
 function openProjectModal(card) {
     const d = JSON.parse(card.getAttribute('data-project'));
-    const pages = buildProjectPages(d);
-    projectModalTotalPages = pages.length;
 
-    const imageBlock = d.image
-        ? `<img src="${esc(d.image)}" alt="${esc(d.title)}" class="w-full h-64 object-cover border-b-[3px] border-black">`
-        : `<div class="w-full h-48 bg-g-blue flex items-center justify-center border-b-[3px] border-black">
-               <i class="fas fa-code text-6xl text-white"></i>
-           </div>`;
+    const heroImage = d.image
+        ? `<div class="max-w-3xl mx-auto px-6 pt-8 md:pt-12"><img src="${esc(d.image)}" alt="${esc(d.title)}" class="w-full h-auto rounded-2xl border-[3px] border-black shadow-nb"></div>`
+        : `<div class="w-full h-56 bg-g-blue flex items-center justify-center border-b-[3px] border-black"><i class="fas fa-code text-6xl text-white"></i></div>`;
 
-    // Render semua halaman dari array
-    const pagesHtml = pages.map((p, i) =>
-        `<div class="proj-page px-7 pb-2 ${i === 0 ? '' : 'hidden'}">${p.render()}</div>`
-    ).join('\n');
+    const rawDesc = (d.description || '').trim().replace(/<script[\s\S]*?<\/script>/gi, '');
+    const isHtml = /<[a-z][\s\S]*?>/i.test(rawDesc);
+    const descHtml = !rawDesc
+        ? '<p class="text-gray-500 text-base md:text-lg leading-8">No description available for this project.</p>'
+        : isHtml
+            ? rawDesc
+            : rawDesc.split(/\n{2,}/).map(p =>
+                `<p class="text-gray-700 text-base md:text-lg leading-8">${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
 
-    // Render dots dari jumlah halaman
-    const dotsHtml = pages.map((_, i) =>
-        `<span class="proj-dot w-3 h-3 rounded-full border-2 border-black ${i === 0 ? 'bg-g-blue' : 'bg-white'}"></span>`
-    ).join('');
+    const techPills = (d.technologies || []).map(t =>
+        `<span class="nb-badge">${esc(t)}</span>`).join('');
+
+    const linksBlock = [
+        d.demo_url ? `<a href="${esc(d.demo_url)}" target="_blank" class="nb-btn nb-btn-yellow text-sm py-2.5 px-5"><i class="fas fa-external-link-alt"></i> Live Demo</a>` : '',
+        d.case_url ? `<a href="${esc(d.case_url)}" target="_blank" class="nb-btn text-sm py-2.5 px-5"><i class="fas fa-book-open"></i> Case Study</a>` : '',
+    ].filter(Boolean).join('');
+
+    const metaItems = [
+        d.date ? `<span class="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-600"><i class="fas fa-calendar text-g-blue"></i> ${esc(d.date)}</span>` : '',
+        d.client ? `<span class="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-600"><i class="fas fa-building text-g-blue"></i> ${esc(d.client)}</span>` : '',
+    ].filter(Boolean).join('');
 
     document.getElementById('projectModalContent').innerHTML = `
-        <!-- Page header: image + title (always visible) -->
-        ${imageBlock}
-        <div class="px-7 pt-6">
-            <div class="flex items-start justify-between gap-4 mb-4">
-                <h3 class="font-display text-2xl font-bold leading-tight">${esc(d.title)}</h3>
-                ${d.is_featured ? '<span class="nb-badge nb-sticker bg-g-yellow shrink-0">⭐ Featured</span>' : ''}
+        ${heroImage}
+        <article class="max-w-3xl mx-auto px-6 pt-6 pb-8 md:pb-12">
+            <div class="flex items-start justify-between gap-4 mb-3">
+                <h3 class="font-display text-3xl md:text-5xl font-black leading-tight">${esc(d.title)}</h3>
+                ${d.is_featured ? '<span class="nb-badge nb-sticker bg-g-yellow shrink-0 mt-2">⭐ Featured</span>' : ''}
             </div>
-        </div>
+            ${metaItems ? `<div class="flex flex-wrap gap-x-6 gap-y-2 pb-6 mb-6 border-b-2 border-gray-200">${metaItems}</div>` : ''}
+            <div class="article-body space-y-5 mb-10">${descHtml}</div>
+            ${techPills ? `<h4 class="font-display text-xl font-bold mb-4">Technologies Used</h4><div class="flex flex-wrap gap-2 mb-10">${techPills}</div>` : ''}
+            ${linksBlock ? `<div class="flex flex-wrap gap-3 pt-6 border-t-[3px] border-black">${linksBlock}</div>` : ''}
+        </article>`;
 
-        ${pagesHtml}
-
-        <!-- Page nav (auto: jumlah halaman dari array) -->
-        <div class="px-7 pt-5 pb-6 mt-2 border-t-[3px] border-black flex items-center justify-between gap-4">
-            <button id="projPrevBtn" onclick="showProjectPage(projectModalPage - 1)"
-                    class="nb-btn text-sm py-2 px-4" aria-label="Previous page">
-                <i class="fas fa-arrow-left"></i> Prev
-            </button>
-
-            <div class="flex items-center gap-2">
-                <span id="projPageCounter" class="text-xs font-bold text-gray-500 uppercase tracking-wider">Page 1 of ${projectModalTotalPages}</span>
-                <div class="flex gap-1.5 ml-2">${dotsHtml}</div>
-            </div>
-
-            <button id="projNextBtn" onclick="showProjectPage(projectModalPage + 1)"
-                    class="nb-btn nb-btn-yellow text-sm py-2 px-4" aria-label="Next page">
-                Next <i class="fas fa-arrow-right"></i>
-            </button>
-        </div>`;
-
-    document.getElementById('projectModal').classList.remove('hidden');
+    const modal = document.getElementById('projectModal');
+    modal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
-    showProjectPage(1);
+    const scroller = modal.querySelector('div.overflow-y-auto');
+    if (scroller) scroller.scrollTop = 0;
 }
 
 function closeProjectModal() {
@@ -1690,7 +1802,7 @@ function openAchievementModal(card) {
                     <span><i class="fas fa-file-contract mr-1 text-g-blue"></i> Sertifikat / Piagam</span>
                     <a href="${esc(certSrc)}" target="_blank" class="text-primary hover:underline font-bold">Buka Resolusi Penuh ↗</a>
                 </p>
-                <img src="${esc(certSrc)}" alt="${esc(d.title)}" class="w-full max-h-72 object-contain rounded-xl mx-auto">
+                <img src="${esc(certSrc)}" alt="${esc(d.title)}" class="w-full h-auto rounded-xl block">
             </div>`;
     }
 
@@ -1719,6 +1831,11 @@ function openAchievementModal(card) {
     const verifyBtn = d.credential_url
         ? `<a href="${esc(d.credential_url)}" target="_blank" class="nb-btn nb-btn-blue text-sm py-2 px-5 inline-flex items-center gap-2"><i class="fas fa-external-link-alt"></i> Verifikasi Kredensial</a>`
         : '';
+
+    const rawAchDesc = (d.description || '').trim().replace(/<script[\s\S]*?<\/script>/gi, '');
+    const achDescHtml = /<[a-z][\s\S]*?>/i.test(rawAchDesc)
+        ? rawAchDesc
+        : esc(rawAchDesc).replace(/\n/g, '<br>');
 
     const html = `
         <div class="p-6 md:p-8">
@@ -1749,10 +1866,10 @@ function openAchievementModal(card) {
                     </div>` : ''}
             </div>
 
-            ${d.description ? `
+            ${rawAchDesc ? `
                 <div class="mb-6 p-4 rounded-xl border border-gray-200 bg-gray-50/50">
                     <p class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Deskripsi / Ringkasan</p>
-                    <p class="text-gray-700 text-sm leading-relaxed whitespace-pre-line">${esc(d.description)}</p>
+                    <div class="article-body space-y-3" style="font-size:.875rem; line-height:1.7;">${achDescHtml}</div>
                 </div>` : ''}
 
             ${certImageHtml}
@@ -1935,6 +2052,5 @@ window.addEventListener('load', function () {
     }
 });
     </script>
-    <script src="{{ asset('script/type-select.js') }}" defer></script>
 </body>
 </html>

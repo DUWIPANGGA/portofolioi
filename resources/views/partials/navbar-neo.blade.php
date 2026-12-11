@@ -3,7 +3,7 @@
         <!-- Logo + Text -->
         <a href="#" class="flex items-center gap-3">
             <img src="assets/logo.svg" alt="{{ $user->name }} Logo" class="h-10 w-auto">
-            <span class="font-display text-xl font-bold">{{ $user->name }}</span>
+            <span class="font-display text-xl font-bold"><span class="md:hidden">duwipangga</span><span class="hidden md:inline">{{ $user->name }}</span></span>
         </a>
 
         <!-- Desktop Menu -->
