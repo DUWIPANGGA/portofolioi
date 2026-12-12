@@ -79,7 +79,7 @@
     <div class="hidden xl:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker {{ $st['side'] === 'left' ? '-left-14' : '-right-14' }} {{ $st['bg'] }}"
          style="top: {{ $st['top'] }}; --r: {{ $st['rot'] }}; animation-delay: {{ $st['delay'] }};">
         @if($st['img'])
-        <img src="{{ $st['img'] }}" alt="{{ $st['alt'] }}" loading="lazy" class="w-9 h-9 object-contain"
+        <img src="{{ $st['img'] }}" alt="{{ $st['alt'] }}" loading="lazy" class="w-6 h-6 lg:w-9 h-9 object-contain"
              onerror="this.outerHTML='<i class=\'{{ $st['icon'] }} text-2xl\'></i>'">
         @else
         <i class="{{ $st['icon'] }} text-2xl"></i>
@@ -245,17 +245,17 @@
         <div class="absolute inset-0 nb-grid-lines pointer-events-none"></div>
 
         <!-- Floating tech stickers -->
-        <div class="hidden lg:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-white" style="top: 8%; left: 2%; --r: -7deg; animation-delay: 0s;">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" alt="Laravel" loading="lazy" class="w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-laravel text-2xl\'></i>'">
+        <div class="flex items-center justify-center pointer-events-none absolute w-10 h-10 lg:w-16 lg:h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-white" style="top: 8%; left: 2%; --r: -7deg; animation-delay: 0s;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" alt="Laravel" loading="lazy" class="w-6 h-6 lg:w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-laravel text-2xl\'></i>'">
         </div>
-        <div class="hidden lg:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#D6DDE7]" style="top: 14%; right: 2%; --r: 6deg; animation-delay: -1.5s;">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" loading="lazy" class="w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-react text-2xl\'></i>'">
+        <div class="flex items-center justify-center pointer-events-none absolute w-10 h-10 lg:w-16 lg:h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#D6DDE7]" style="top: 14%; right: 2%; --r: 6deg; animation-delay: -1.5s;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" loading="lazy" class="w-6 h-6 lg:w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-react text-2xl\'></i>'">
         </div>
-        <div class="hidden lg:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#DFE6D8]" style="bottom: 10%; left: 3%; --r: 5deg; animation-delay: -2.5s;">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" alt="Vue.js" loading="lazy" class="w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-vuejs text-2xl\'></i>'">
+        <div class="flex items-center justify-center pointer-events-none absolute w-10 h-10 lg:w-16 lg:h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#DFE6D8]" style="bottom: 10%; left: 3%; --r: 5deg; animation-delay: -2.5s;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" alt="Vue.js" loading="lazy" class="w-6 h-6 lg:w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-vuejs text-2xl\'></i>'">
         </div>
-        <div class="hidden lg:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#FDE8D0]" style="bottom: 16%; right: 3%; --r: -6deg; animation-delay: -0.8s;">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS" loading="lazy" class="w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fas fa-wind text-2xl\'></i>'">
+        <div class="flex items-center justify-center pointer-events-none absolute w-10 h-10 lg:w-16 lg:h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#FDE8D0]" style="bottom: 16%; right: 3%; --r: -6deg; animation-delay: -0.8s;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS" loading="lazy" class="w-6 h-6 lg:w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fas fa-wind text-2xl\'></i>'">
         </div>
 
         <!-- Decorative shapes (hero-style, konfigurasi beda) -->
@@ -509,17 +509,17 @@
     <!-- Skills Section -->
     <section id="skills" class="py-20 px-4 relative overflow-hidden">
         <!-- Floating tech stickers -->
-        <div class="hidden lg:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-white" style="top: 10%; left: 2%; --r: -6deg; animation-delay: 0s;">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP" loading="lazy" class="w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-php text-2xl\'></i>'">
+        <div class="flex items-center justify-center pointer-events-none absolute w-10 h-10 lg:w-16 lg:h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-white" style="top: 10%; left: 2%; --r: -6deg; animation-delay: 0s;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP" loading="lazy" class="w-6 h-6 lg:w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-php text-2xl\'></i>'">
         </div>
-        <div class="hidden lg:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#D6DDE7]" style="top: 16%; right: 2%; --r: 7deg; animation-delay: -1.2s;">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" loading="lazy" class="w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fas fa-database text-2xl\'></i>'">
+        <div class="flex items-center justify-center pointer-events-none absolute w-10 h-10 lg:w-16 lg:h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#D6DDE7]" style="top: 16%; right: 2%; --r: 7deg; animation-delay: -1.2s;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" loading="lazy" class="w-6 h-6 lg:w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fas fa-database text-2xl\'></i>'">
         </div>
-        <div class="hidden lg:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#F4E0D9]" style="bottom: 12%; left: 3%; --r: 5deg; animation-delay: -2s;">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" loading="lazy" class="w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-node-js text-2xl\'></i>'">
+        <div class="flex items-center justify-center pointer-events-none absolute w-10 h-10 lg:w-16 lg:h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#F4E0D9]" style="bottom: 12%; left: 3%; --r: 5deg; animation-delay: -2s;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" loading="lazy" class="w-6 h-6 lg:w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-node-js text-2xl\'></i>'">
         </div>
-        <div class="hidden lg:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#DFE6D8]" style="bottom: 18%; right: 3%; --r: -7deg; animation-delay: -0.6s;">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" loading="lazy" class="w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-git-alt text-2xl\'></i>'">
+        <div class="flex items-center justify-center pointer-events-none absolute w-10 h-10 lg:w-16 lg:h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#DFE6D8]" style="bottom: 18%; right: 3%; --r: -7deg; animation-delay: -0.6s;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" loading="lazy" class="w-6 h-6 lg:w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-git-alt text-2xl\'></i>'">
         </div>
 
         <div class="max-w-6xl mx-auto relative z-10">
@@ -1318,17 +1318,17 @@
         <div class="absolute inset-0 nb-grid-lines pointer-events-none"></div>
 
         <!-- Floating tech stickers -->
-        <div class="hidden lg:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-white" style="top: 12%; left: 2%; --r: -6deg; animation-delay: 0s;">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy" class="w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-js text-2xl\'></i>'">
+        <div class="flex items-center justify-center pointer-events-none absolute w-10 h-10 lg:w-16 lg:h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-white" style="top: 12%; left: 2%; --r: -6deg; animation-delay: 0s;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy" class="w-6 h-6 lg:w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-js text-2xl\'></i>'">
         </div>
-        <div class="hidden lg:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#D6DDE7]" style="top: 18%; right: 2%; --r: 6deg; animation-delay: -1.4s;">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" loading="lazy" class="w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-python text-2xl\'></i>'">
+        <div class="flex items-center justify-center pointer-events-none absolute w-10 h-10 lg:w-16 lg:h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#D6DDE7]" style="top: 18%; right: 2%; --r: 6deg; animation-delay: -1.4s;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" loading="lazy" class="w-6 h-6 lg:w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-python text-2xl\'></i>'">
         </div>
-        <div class="hidden lg:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#FDE8D0]" style="bottom: 14%; left: 3%; --r: 6deg; animation-delay: -2.2s;">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" loading="lazy" class="w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-html5 text-2xl\'></i>'">
+        <div class="flex items-center justify-center pointer-events-none absolute w-10 h-10 lg:w-16 lg:h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#FDE8D0]" style="bottom: 14%; left: 3%; --r: 6deg; animation-delay: -2.2s;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" loading="lazy" class="w-6 h-6 lg:w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-html5 text-2xl\'></i>'">
         </div>
-        <div class="hidden lg:flex items-center justify-center pointer-events-none absolute w-16 h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#DFE6D8]" style="bottom: 20%; right: 3%; --r: -5deg; animation-delay: -1s;">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" loading="lazy" class="w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-css3-alt text-2xl\'></i>'">
+        <div class="flex items-center justify-center pointer-events-none absolute w-10 h-10 lg:w-16 lg:h-16 border-[3px] border-ink rounded-2xl shadow-nb z-0 float-sticker bg-[#DFE6D8]" style="bottom: 20%; right: 3%; --r: -5deg; animation-delay: -1s;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" loading="lazy" class="w-6 h-6 lg:w-9 h-9 object-contain" onerror="this.outerHTML='<i class=\'fab fa-css3-alt text-2xl\'></i>'">
         </div>
 
         <div class="max-w-6xl mx-auto relative z-10">
