@@ -859,7 +859,7 @@
                             default       => 'bg-ink text-white',
                         };
                     @endphp
-                    <div class="section cursor-pointer achievement-card-item" 
+                    <div class="section cursor-pointer achievement-card-item min-w-0"
                          data-category="{{ $achievement->category }}"
                          onclick="openAchievementModal(this)" 
                          data-achievement="{{ json_encode($modalData) }}">
@@ -886,7 +886,7 @@
                                 <div class="absolute bottom-3 right-3 flex items-center gap-1.5">
                                     @if($achievement->photos && count($achievement->photos))
                                         <span class="nb-badge bg-black/80 text-white text-[11px]">
-                                            <i class="fas fa-camera mr-1"></i> {{ count($achievement->photos) }} Foto
+                                            <i class="fas fa-camera mr-1"></i> {{ count($achievement->photos) }} Photos
                                         </span>
                                     @endif
                                 </div>
@@ -894,7 +894,7 @@
                                 <!-- Hover Overlay -->
                                 <div class="absolute inset-0 bg-ink/70 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                                     <span class="text-white font-bold flex items-center gap-2 text-sm nb-badge bg-white text-ink">
-                                        <i class="fas fa-expand"></i> Lihat Detail & Dokumentasi
+                                        <i class="fas fa-expand"></i> View Details & Documentation
                                     </span>
                                 </div>
                             </div>
@@ -902,12 +902,12 @@
                             <!-- Content -->
                             <div class="p-5 flex-grow flex flex-col justify-between">
                                 <div>
-                                    <h3 class="font-display text-lg font-bold mb-1.5 line-clamp-2">{{ $achievement->title }}</h3>
+                                    <h3 class="font-display text-lg font-bold mb-1.5 line-clamp-2 break-words">{{ $achievement->title }}</h3>
                                     
                                     @if($achievement->organizer)
-                                        <p class="text-g-blue text-sm font-semibold mb-2 flex items-center gap-1.5">
-                                            <i class="fas fa-building text-xs"></i>
-                                            <span>{{ $achievement->organizer }}</span>
+                                        <p class="text-g-blue text-sm font-semibold mb-2 flex items-center gap-1.5 min-w-0">
+                                            <i class="fas fa-building text-xs shrink-0"></i>
+                                            <span class="min-w-0 truncate">{{ $achievement->organizer }}</span>
                                         </p>
                                     @endif
 
@@ -931,17 +931,17 @@
 
                                     @if($achievement->description)
                                         <p class="text-gray-600 text-xs line-clamp-2 leading-relaxed mb-4">
-                                            {{ $achievement->description }}
+                                            {{ \Illuminate\Support\Str::limit(strip_tags($achievement->description), 140) }}
                                         </p>
                                     @endif
                                 </div>
 
                                 <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500 font-semibold">
                                     <span class="flex items-center gap-1 text-primary">
-                                        <i class="fas fa-external-link-alt text-xs"></i> Detail Selengkapnya
+                                        <i class="fas fa-external-link-alt text-xs"></i> View Details
                                     </span>
                                     @if($achievement->certificate_image)
-                                        <span class="text-g-green font-bold"><i class="fas fa-check-circle"></i> Ada Sertifikat</span>
+                                        <span class="text-g-green font-bold"><i class="fas fa-check-circle"></i> Certificate Available</span>
                                     @endif
                                 </div>
                             </div>
@@ -966,7 +966,7 @@
                             'photos'         => [],
                         ];
                     @endphp
-                    <div class="section cursor-pointer achievement-card-item" 
+                    <div class="section cursor-pointer achievement-card-item min-w-0"
                          data-category="certification"
                          onclick="openAchievementModal(this)" 
                          data-achievement="{{ json_encode($certData) }}">
@@ -982,7 +982,7 @@
                                 @endif
                                 <div class="absolute top-3 left-3">
                                     <span class="nb-badge bg-g-blue text-white font-bold text-xs">
-                                        <i class="fas fa-certificate"></i> Sertifikasi
+                                        <i class="fas fa-certificate"></i> Certification
                                     </span>
                                 </div>
                                 <div class="absolute inset-0 bg-g-blue/90 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -994,8 +994,8 @@
 
                             <div class="p-5 flex-grow flex flex-col justify-between">
                                 <div>
-                                    <h3 class="font-display text-lg font-bold mb-1 line-clamp-2">{{ $certificate->title }}</h3>
-                                    <p class="text-g-blue text-sm font-semibold mb-2">{{ $certificate->issuer }}</p>
+                                    <h3 class="font-display text-lg font-bold mb-1 line-clamp-2 break-words">{{ $certificate->title }}</h3>
+                                    <p class="text-g-blue text-sm font-semibold mb-2 break-words">{{ $certificate->issuer }}</p>
                                     @if($certificate->issue_date)
                                         <p class="text-xs text-gray-600 mb-2">
                                             <i class="fas fa-calendar mr-1"></i>
@@ -1006,7 +1006,7 @@
                                         </p>
                                     @endif
                                     @if($certificate->description)
-                                        <p class="text-gray-600 text-xs line-clamp-2">{{ $certificate->description }}</p>
+                                        <p class="text-gray-600 text-xs line-clamp-2">{{ \Illuminate\Support\Str::limit(strip_tags($certificate->description), 140) }}</p>
                                     @endif
                                 </div>
                                 <div class="pt-3 border-t border-gray-100 flex items-center gap-2 text-xs text-gray-500 font-semibold">
