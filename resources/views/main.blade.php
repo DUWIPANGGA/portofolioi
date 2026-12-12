@@ -8,7 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     {{-- <link rel="stylesheet" href="{{ asset('neo-main.css') }}"> --}}
-    <link rel="icon" href="assets/logo.svg" type="image/png" />
+    <link rel="icon" href="{{ asset('assets/logo.png') }}" type="image/png" />
 <!-- 1. Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 

@@ -2,7 +2,7 @@
     <div class="max-w-6xl mx-auto flex justify-between items-center">
         <!-- Logo + Text -->
         <a href="#" class="flex items-center gap-3">
-            <img src="assets/logo.svg" alt="{{ $user->name }} Logo" class="h-10 w-auto">
+            <img src="{{ asset('assets/logo.png') }}" alt="{{ $user->name }} Logo" class="h-10 w-auto shrink-0">
             <span class="font-display text-xl font-bold"><span class="md:hidden">duwipangga</span><span class="hidden md:inline">{{ $user->name }}</span></span>
         </a>
 
