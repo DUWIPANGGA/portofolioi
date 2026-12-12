@@ -1409,16 +1409,16 @@
                             <div class="grid sm:grid-cols-2 gap-5">
                                 <div>
                                     <label for="name" class="block mb-2 text-sm font-bold">Your Name</label>
-                                    <input type="text" id="name" class="w-full input-field px-4 py-3" placeholder="e.g. Fulan" required>
+                                    <input type="text" id="name" name="name" autocomplete="name" class="w-full input-field px-4 py-3" placeholder="e.g. Fulan" required>
                                 </div>
                                 <div>
                                     <label for="email" class="block mb-2 text-sm font-bold">Your Email</label>
-                                    <input type="email" id="email" class="w-full input-field px-4 py-3" placeholder="fulan@example.com" required>
+                                    <input type="email" id="email" name="email" autocomplete="email" class="w-full input-field px-4 py-3" placeholder="fulan@example.com" required>
                                 </div>
                             </div>
                             <div>
                                 <label for="subject" class="block mb-2 text-sm font-bold">Subject</label>
-                                <select id="subject" class="w-full input-field px-4 py-3">
+                                <select id="subject" name="subject" class="w-full input-field px-4 py-3">
                                     <option value="">Select a subject</option>
                                     <option value="project">Project Inquiry</option>
                                     <option value="collaboration">Collaboration Opportunity</option>
@@ -1428,7 +1428,7 @@
                             </div>
                             <div>
                                 <label for="message" class="block mb-2 text-sm font-bold">Message</label>
-                                <textarea id="message" rows="5" class="w-full input-field px-4 py-3" placeholder="Tell me about your project..." required></textarea>
+                                <textarea id="message" name="message" rows="5" class="w-full input-field px-4 py-3" placeholder="Tell me about your project..." required></textarea>
                             </div>
                             <button type="submit" class="w-full nb-btn nb-btn-blue" id="contactSubmitBtn">
                                 <i class="fas fa-paper-plane"></i> Send Message
