@@ -98,7 +98,7 @@
             <div class="mb-6">
                 <label for="description" class="block mb-2 font-medium">Description *</label>
                 <textarea name="description" id="description" rows="10"
-                          class="w-full input-field dark:input-field" required>{{ old('description', $project->description) }}</textarea>
+                          class="w-full input-field dark:input-field">{{ old('description', $project->description) }}</textarea>
                 @error('description')
                     <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
                 @enderror
